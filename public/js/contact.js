@@ -18,8 +18,10 @@ if (form) {
       const res = await fetch("/contact.php", { method: "POST", body: new FormData(form) });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
-        form.reset();
-        say(data.message, false);
+        form.hidden = true;
+        const thanks = document.querySelector("#contact-thanks");
+        thanks.hidden = false;
+        thanks.focus();
       } else {
         say(data.message || "Something went wrong. Please try again.", true);
       }

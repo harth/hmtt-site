@@ -402,3 +402,7 @@ body.is-admin .admin-actions { display: flex; }
 .form-status { margin: 0; font-size: 15px; color: rgba(255,255,255,.8); }
 .form-status[data-state="error"] { color: #ff8a8e; }
 @media (max-width: 600px) { .contact-form { grid-template-columns: 1fr; } }
+.contact-thanks { max-width: 720px; margin-top: 28px; padding: 24px 28px; border: 1px solid rgba(255,255,255,.22); border-radius: 10px; background: rgba(255,255,255,.06); font-size: 20px; color: #fff; }
+.contact-thanks p { margin: 0; }
+.contact-thanks:focus { outline: none; }
+.contact-form[hidden], .contact-thanks[hidden] { display: none; }
