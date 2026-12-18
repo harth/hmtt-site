@@ -49,9 +49,18 @@ curl_setopt_array($ch, [
     CURLOPT_TIMEOUT => 8,
 ]);
 $raw = curl_exec($ch);
+$curlErr = curl_error($ch);
 curl_close($ch);
 $verdict = is_string($raw) ? json_decode($raw, true) : null;
-if (!is_array($verdict) || empty($verdict['success'])) reply(400, 'Captcha check failed. Please try again.');
+if (!is_array($verdict)) {
+    error_log('contact.php: Turnstile unreachable: ' . $curlErr);
+    reply(502, 'Could not reach the captcha service. Please try again.');
+}
+if (empty($verdict['success'])) {
+    // e.g. invalid-input-secret (wrong secret key), timeout-or-duplicate (token reused)
+    error_log('contact.php: Turnstile rejected: ' . implode(',', $verdict['error-codes'] ?? ['unknown']));
+    reply(400, 'Captcha check failed. Please try again.');
+}
 
 // Build the email. Strip CR/LF from anything that goes into a header.
 $strip   = fn(string $s): string => trim(preg_replace('/[\r\n]+/', ' ', $s));
