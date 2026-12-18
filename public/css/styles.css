@@ -406,3 +406,6 @@ body.is-admin .admin-actions { display: flex; }
 .contact-thanks p { margin: 0; }
 .contact-thanks:focus { outline: none; }
 .contact-form[hidden], .contact-thanks[hidden] { display: none; }
+.about-certs { font: 13px/1.6 var(--mono); color: var(--muted) !important; margin-top: 4px; }
+.about-certs a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.about-certs a:hover { color: var(--red); }
